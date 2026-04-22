@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirect Check</title>
+</head>
+<body>
+  <script>
+    // 检查是否已经跳转过一次
+    if (!localStorage.getItem('hasRedirected')) {
+      // 设置标志表示已经跳转过一次
+      localStorage.setItem('hasRedirected', 'true');
+      // 跳转到前台页面
+      window.location.href = '/springboot7vkr1/front/pages/login/login.html';
+    } else {
+      // 如果已经跳转过，则跳转到后台管理系统的主页面或登录页面
+      // 这里可以根据你的需求进行调整，例如检查登录状态等
+      // 清除标志以便下次重新访问时可以再次跳转（可选）
+      localStorage.removeItem('hasRedirected');
+      // 跳转到后台管理系统的主页面或登录页面
+      window.location.href = 'http://localhost:8081/#/login';
+    }
+  </script>
+</body>
+</html>
